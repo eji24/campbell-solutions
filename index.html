@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campbell Solutions — 2689 Fulton St, Brooklyn</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+  :root{--black:#0B0B0B;--cream:#FAFAF6;--yellow:#F2B705;--sun:#F9C846;--green:#1E5631;--green-light:#3FA163;--gray:#8c8c8c;--line:#1d1d1d;}
+  body{background:var(--black);color:var(--cream);font-family:'Inter',sans-serif;line-height:1.5;}
+  img{display:block;width:100%;height:100%;object-fit:cover;}
+  .hero{position:relative;background:#0B0B0B;padding:0 0 36px;text-align:center;overflow:hidden;border-bottom:4px solid var(--yellow);}
+  .sunset-wrap{position:relative;height:230px;display:flex;align-items:flex-end;justify-content:center;}
+  .sunset{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:300px;height:300px;border-radius:50%;background:linear-gradient(180deg,#F9D85E 0%,#F9C846 45%,#F0A93C 70%,#E8842B 100%);}
+  .sunlines{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:300px;height:300px;border-radius:50%;overflow:hidden;}
+  .sunlines span{position:absolute;left:0;width:100%;height:7px;background:rgba(11,11,11,.18);}
+  .sunlines span:nth-child(1){bottom:42px;}.sunlines span:nth-child(2){bottom:62px;height:6px;}.sunlines span:nth-child(3){bottom:84px;height:5px;}.sunlines span:nth-child(4){bottom:108px;height:4px;}
+  .palm{position:absolute;bottom:8px;font-size:62px;z-index:3;line-height:1;}
+  .palm.l{left:14px;}.palm.r{right:14px;}
+  .hero-logo{position:relative;z-index:4;padding-bottom:18px;}
+  .logo-360{font-family:'Bebas Neue',sans-serif;font-size:78px;color:var(--green);line-height:.72;letter-spacing:.02em;}
+  .logo-full{font-weight:700;font-size:16px;letter-spacing:.18em;color:#10240f;}
+  .logo-circle{font-weight:700;font-size:22px;letter-spacing:.1em;color:#10240f;}
+  .logo-circle .x{color:#C0392B;}
+  .logo-jerk{font-weight:700;font-size:17px;letter-spacing:.12em;color:#0d3a1d;margin-top:2px;}
+  .hero-store{padding:20px 24px 0;}
+  .hero-name{font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:.03em;line-height:.95;}
+  .hero-sub{font-size:13.5px;color:var(--gray);font-weight:300;margin:8px auto 22px;max-width:300px;}
+  .cta{display:block;background:var(--yellow);color:var(--black);font-weight:700;font-size:15px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;padding:16px;border-radius:3px;max-width:300px;margin:0 auto 12px;}
+  .addr{font-size:12px;color:var(--gray);letter-spacing:.04em;}
+  .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,11,11,.96);backdrop-filter:blur(8px);z-index:50;}
+  .badge{background:#161616;border:1px solid #2a2a2a;font-size:10.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:8px 13px;border-radius:2px;color:var(--cream);text-decoration:none;cursor:pointer;transition:all .15s;}
+  .badge:active,.badge:hover{background:var(--green);border-color:var(--green);color:var(--yellow);}
+  .badge.hl{background:var(--green);border-color:var(--green);color:var(--yellow);font-weight:600;}
+  .sec-head{padding:34px 24px 16px;scroll-margin-top:60px;}
+  .sec-label{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--yellow);margin-bottom:4px;}
+  .sec-title{font-family:'Bebas Neue',sans-serif;font-size:38px;line-height:1;}
+  .food{background:#070707;padding:6px 0 20px;scroll-margin-top:56px;}
+  .food .sec-label{color:var(--green-light);}
+  .food-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:6px 18px 4px;}
+  .dish{background:#121212;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+  .dish-img{height:120px;background:#1a1a1a;position:relative;}
+  .dish-img .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:32px;background:linear-gradient(135deg,#1c1c1c,#141414);}
+  .dish-body{padding:11px 13px 14px;}
+  .dish-name{font-size:13.5px;font-weight:600;color:var(--cream);line-height:1.2;}
+  .dish-tag{font-size:11px;color:var(--gray);margin-top:2px;font-weight:300;}
+  .food-note{text-align:center;font-size:12px;color:var(--gray);padding:18px 24px 0;font-weight:300;}
+  .prod-grid{padding:6px 24px 16px;}
+  .prod-cat{padding:18px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:flex-start;scroll-margin-top:60px;}
+  .prod-cat:last-child{border-bottom:none;}
+  .prod-emoji{font-size:26px;line-height:1;flex-shrink:0;width:34px;text-align:center;}
+  .prod-cat-name{font-size:15px;font-weight:600;color:var(--cream);margin-bottom:3px;}
+  .prod-list{font-size:13px;color:var(--gray);font-weight:300;}
+  .hours{background:#070707;padding:6px 24px 28px;}
+  .hours-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;}
+  .hours-row:last-child{border-bottom:none;}
+  .hours-day{color:var(--gray);}.hours-time{color:var(--cream);font-weight:500;}
+  .find{padding:6px 24px 30px;}
+  .find-card{background:#131313;border:1px solid var(--line);border-radius:6px;padding:22px;}
+  .find-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);margin-bottom:4px;}
+  .find-val{font-size:15px;color:var(--cream);margin-bottom:16px;}
+  .find-val a{color:var(--yellow);text-decoration:none;}
+  .directions{display:block;text-align:center;border:1px solid var(--yellow);color:var(--yellow);font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;padding:13px;border-radius:3px;}
+  .footer{position:relative;background:#0B0B0B;padding:30px 24px 34px;text-align:center;border-top:4px solid var(--yellow);overflow:hidden;}
+  .footer-sun{position:absolute;top:-160px;left:50%;transform:translateX(-50%);width:260px;height:260px;border-radius:50%;background:linear-gradient(180deg,#F9C846,#E8842B);opacity:.12;}
+  .footer-name{font-family:'Bebas Neue',sans-serif;font-size:34px;margin-bottom:4px;position:relative;}
+  .footer-addr{font-size:13px;color:var(--gray);margin-bottom:20px;position:relative;}
+  .footer-call{display:inline-block;background:var(--yellow);color:var(--black);font-weight:700;font-size:15px;text-decoration:none;padding:14px 30px;border-radius:3px;letter-spacing:.05em;position:relative;}
+  .pay{margin-top:16px;font-size:11px;color:var(--gray);letter-spacing:.1em;text-transform:uppercase;position:relative;}
+  .copy{text-align:center;font-size:11px;color:#444;padding:20px;}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="sunset-wrap">
+    <div class="sunset"></div>
+    <div class="sunlines"><span></span><span></span><span></span><span></span></div>
+    <span class="palm l">🌴</span><span class="palm r">🌴</span>
+    <div class="hero-logo">
+      <div class="logo-360">360</div>
+      <div class="logo-full">FULL</div>
+      <div class="logo-circle">CIR<span class="x">✗</span>CLE</div>
+      <div class="logo-jerk">JERK STOP</div>
+    </div>
+  </div>
+  <div class="hero-store">
+    <div class="hero-name">Campbell Solutions</div>
+    <div class="hero-sub">Caribbean kitchen, cold drinks & everything the block needs — on Fulton St.</div>
+    <a href="tel:+13474353009" class="cta">📞 Call or Order Now</a>
+    <div class="addr">2689 Fulton St, Brooklyn NY 11207</div>
+  </div>
+</div>
+<div class="badges">
+  <a href="#store" class="badge hl">EBT / SNAP</a><a href="#food" class="badge">Caribbean Food</a><a href="#drinks" class="badge">Cold Drinks</a><a href="#store" class="badge">Groceries</a><a href="#find" class="badge">Open Daily</a>
+</div>
+<div class="food" id="food">
+  <div class="sec-head" style="text-align:center;"><div class="sec-label">360 Full Circle · Jerk Stop</div><div class="sec-title">The Kitchen</div></div>
+  <div class="food-grid">
+    <div class="dish"><div class="dish-img"><img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=600&q=80" alt="Jerk Chicken" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>🍗</div>'"></div><div class="dish-body"><div class="dish-name">Jerk Chicken</div><div class="dish-tag">House specialty</div></div></div>
+    <div class="dish"><div class="dish-img"><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80" alt="Curry Chicken" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>🍛</div>'"></div><div class="dish-body"><div class="dish-name">Curry Chicken</div></div></div>
+    <div class="dish"><div class="dish-img"><img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=600&q=80" alt="Stew Chicken" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>🍲</div>'"></div><div class="dish-body"><div class="dish-name">Stew Chicken</div></div></div>
+    <div class="dish"><div class="dish-img"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="Jerk Pork" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>🍖</div>'"></div><div class="dish-body"><div class="dish-name">Jerk Pork</div></div></div>
+    <div class="dish"><div class="dish-img"><img src="https://images.unsplash.com/photo-1535140728325-a4d3707eee61?w=600&q=80" alt="Escovitch Fish" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>🐟</div>'"></div><div class="dish-body"><div class="dish-name">Escovitch Fish</div></div></div>
+    <div class="dish"><div class="dish-img"><img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=600&q=80" alt="Ackee Saltfish" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>🥘</div>'"></div><div class="dish-body"><div class="dish-name">Ackee & Saltfish</div></div></div>
+    <div class="dish"><div class="dish-img"><img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600&q=80" alt="Rasta Pasta" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>🍝</div>'"></div><div class="dish-body"><div class="dish-name">Rasta Pasta</div></div></div>
+    <div class="dish"><div class="dish-img"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80" alt="Soup" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>🥣</div>'"></div><div class="dish-body"><div class="dish-name">Soup of the Day</div></div></div>
+    <div class="dish"><div class="dish-img"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=80" alt="Breadfruit" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>🍞</div>'"></div><div class="dish-body"><div class="dish-name">Roast & Fried Breadfruit</div></div></div>
+    <div class="dish"><div class="dish-img"><img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=600&q=80" alt="Festival" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>🍤</div>'"></div><div class="dish-body"><div class="dish-name">Fried Festival</div></div></div>
+    <div class="dish"><div class="dish-img"><img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=600&q=80" alt="Dumpling" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>🥟</div>'"></div><div class="dish-body"><div class="dish-name">Fried Dumpling</div></div></div>
+    <div class="dish"><div class="dish-img"><img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600&q=80" alt="Fritters" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=ph>🧆</div>'"></div><div class="dish-body"><div class="dish-name">Fried Fritters</div></div></div>
+  </div>
+  <div class="food-note">Call ahead for today's specials and availability.</div>
+</div>
+<div class="sec-head" id="store"><div class="sec-label">What We Carry</div><div class="sec-title">The Store</div></div>
+<div class="prod-grid">
+  <div class="prod-cat" id="drinks"><div class="prod-emoji">🥤</div><div><div class="prod-cat-name">Cold Drinks</div><div class="prod-list">Arizona, Pepsi, Fanta, Mtn Dew, Tropicana, Vita Malt, Ting, Iberia Aloe, Coconut Water, Supligen, Jamaican sodas</div></div></div>
+  <div class="prod-cat"><div class="prod-emoji">🧹</div><div><div class="prod-cat-name">Cleaning & Laundry</div><div class="prod-list">Tide, Gain, Downy, Ajax, Fabuloso, Clorox, Comet, Pine-Sol, Febreze, Brillo</div></div></div>
+  <div class="prod-cat"><div class="prod-emoji">💄</div><div><div class="prod-cat-name">Personal Care</div><div class="prod-list">VO5, Suave, Pert Plus, L'Oreal, Tampax, Always, body wash, shampoo, conditioner</div></div></div>
+  <div class="prod-cat"><div class="prod-emoji">🥫</div><div><div class="prod-cat-name">Pantry & Canned</div><div class="prod-list">Campbell's soup, StarKist tuna, Del Monte, Domino sugar, Minute Rice, spices, condensed milk</div></div></div>
+  <div class="prod-cat"><div class="prod-emoji">🔌</div><div><div class="prod-cat-name">Small Appliances</div><div class="prod-list">Blenders, coffee makers, toasters, hot plates, irons, kitchen dispensers</div></div></div>
+  <div class="prod-cat"><div class="prod-emoji">🛍️</div><div><div class="prod-cat-name">Household</div><div class="prod-list">Trash bags, aluminum pans, Glad bags, dog food, foil, paper towels</div></div></div>
+</div>
+<div class="sec-head" style="padding-bottom:0;"><div class="sec-label">We're Open</div><div class="sec-title">Hours</div></div>
+<div class="hours">
+  <div class="hours-row"><span class="hours-day">Monday – Friday</span><span class="hours-time">Call for hours</span></div>
+  <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">Call for hours</span></div>
+  <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">Call for hours</span></div>
+</div>
+<div class="sec-head" style="padding-bottom:0;" id="find"><div class="sec-label">Come See Us</div><div class="sec-title">Find Us</div></div>
+<div class="find">
+  <div class="find-card">
+    <div class="find-label">Address</div><div class="find-val">2689 Fulton St<br>Brooklyn, NY 11207</div>
+    <div class="find-label">Phone</div><div class="find-val"><a href="tel:+13474353009">(347) 435-3009</a></div>
+    <a href="https://maps.google.com/?q=2689+Fulton+St+Brooklyn+NY+11207" class="directions">📍 Get Directions</a>
+  </div>
+</div>
+<div class="footer">
+  <div class="footer-sun"></div>
+  <div class="footer-name">CAMPBELL SOLUTIONS</div>
+  <div class="footer-addr">2689 Fulton St · East New York · Brooklyn NY 11207</div>
+  <a href="tel:+13474353009" class="footer-call">📞 (347) 435-3009</a>
+  <div class="pay">EBT · SNAP · Cash · Card Accepted</div>
+</div>
+<div class="copy">© 2026 Campbell Solutions · Brooklyn, NY</div>
+</body>
+</html>
